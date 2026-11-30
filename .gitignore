@@ -1,0 +1,28 @@
+# This repo is public, and Caddy serves almost everything in it. Keep private files out.
+
+# macOS
+.DS_Store
+._*
+
+# Project working files (test copies, downloads, caches)
+.work/
+
+# Claude Code files for this computer only
+**/.claude/settings.local.json
+**/.claude/.cc-writes/
+
+# Settings, passwords and keys
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Logs
+*.log
+
+# Editors
+.vscode/
+.idea/
+*.swp
