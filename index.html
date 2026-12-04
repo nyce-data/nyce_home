@@ -51,9 +51,11 @@
       padding: 3rem 1rem;
       text-align: center;
       color: #fff;
+      text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
       background-color: var(--hero-fallback);
       background-image:
-        linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.35)),
+        /* 55% black keeps white text at 4.5:1 even over the white clouds */
+        linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55)),
         url("images/home_header_image/noaa_20263271530_GOES19-ABI-FD-GEOCOLOR-21696x21696_crop_2_1950px_qual80.jpeg");
       background-size: cover;
       background-position: center;
