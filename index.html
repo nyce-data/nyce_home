@@ -54,9 +54,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start; /* title in the upper part of the image, not the middle */
       min-height: clamp(16rem, 34vw, 26rem);
-      padding: 3rem 1rem;
+      padding: clamp(2rem, 7vw, 6rem) 1rem 3rem; /* top space grows with the width: 32px on phones, 96px from ~1370px */
       text-align: center;
       color: #fff;
       /* Glow around the letters: dark navy close in, then soft black fading out.
