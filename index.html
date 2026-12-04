@@ -56,19 +56,17 @@
       padding: 3rem 1rem;
       text-align: center;
       color: #fff;
-      /* Layered dark glow hugging the letters, so white text reads over bright clouds
-         without a panel. Measured by test_header_text_contrast_over_the_image. */
+      /* Soft dark glow around the letters, so white text reads over bright clouds
+         without a panel. No solid layers: partly transparent ones spread wider, so the
+         darkness fades out with no hard outline. Measured by test_header_text_contrast_over_the_image. */
       text-shadow:
-        0 0 1px rgb(0 0 0),
-        0 0 2px rgb(0 0 0),
-        0 0 2px rgb(0 0 0),
-        0 0 3px rgb(0 0 0),
-        0 0 4px rgb(0 0 0),
-        0 0 4px rgb(0 0 0),
-        0 0 6px rgb(0 0 0),
-        0 0 8px rgb(0 0 0 / 0.8),
-        0 0 16px rgb(0 0 0 / 0.6),
-        0 0 32px rgb(0 0 0 / 0.4);
+        0 0 4px rgb(0 0 0 / 0.75),
+        0 0 6px rgb(0 0 0 / 0.75),
+        0 0 8px rgb(0 0 0 / 0.75),
+        0 0 12px rgb(0 0 0 / 0.7),
+        0 0 20px rgb(0 0 0 / 0.6),
+        0 0 32px rgb(0 0 0 / 0.4),
+        0 0 48px rgb(0 0 0 / 0.3);
       background-color: var(--hero-fallback);
       background-image: url("images/home_header_image/noaa_20263271530_GOES19-ABI-FD-GEOCOLOR-21696x21696_crop_2_1950px_qual80.jpeg");
       background-size: cover;
