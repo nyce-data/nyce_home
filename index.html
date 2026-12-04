@@ -56,17 +56,21 @@
       padding: 3rem 1rem;
       text-align: center;
       color: #fff;
-      text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+      /* Layered dark glow hugging the letters, so white text reads over bright clouds
+         without a panel. Measured by test_header_text_contrast_over_the_image. */
+      text-shadow:
+        0 0 1px rgb(0 0 0),
+        0 0 2px rgb(0 0 0),
+        0 0 2px rgb(0 0 0),
+        0 0 3px rgb(0 0 0),
+        0 0 4px rgb(0 0 0),
+        0 0 4px rgb(0 0 0),
+        0 0 6px rgb(0 0 0),
+        0 0 8px rgb(0 0 0 / 0.8),
+        0 0 16px rgb(0 0 0 / 0.6),
+        0 0 32px rgb(0 0 0 / 0.4);
       background-color: var(--hero-fallback);
-      /* Bottom-up gradient: top of the image untouched, darkening to 0.45 at the bottom */
-      background-image:
-        linear-gradient(
-          to bottom,
-          transparent 35%,
-          rgb(0 0 0 / 0.15) 55%,
-          rgb(0 0 0 / 0.45) 100%
-        ),
-        url("images/home_header_image/noaa_20263271530_GOES19-ABI-FD-GEOCOLOR-21696x21696_crop_2_1950px_qual80.jpeg");
+      background-image: url("images/home_header_image/noaa_20263271530_GOES19-ABI-FD-GEOCOLOR-21696x21696_crop_2_1950px_qual80.jpeg");
       background-size: cover;
       background-position: center;
     }
@@ -83,7 +87,10 @@
     .hero .intro {
       margin: 0;
       max-width: 38rem;
-      font-size: 1.125rem;
+      text-wrap: balance; /* no single word left on its own line */
+      /* 20px bold is WCAG large text (18.7px+ bold), so it needs 3:1, and the glow has thicker strokes to hug */
+      font-size: 1.25rem;
+      font-weight: 700;
     }
 
     /* The white strip under the hero: an empty spacer for now */
