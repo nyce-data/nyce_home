@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Geist:wght@400;500;600;700&display=swap">
   <meta name="description" content="Tools and workshop sites from NYCE's climate data stewardship work.">
   <style>
-    /* Layout only: styling comes later (see layout_ideas/layout_w_boxes.JPG). */
-    :root {
+        :root {
       color-scheme: light dark;
       --font: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -128,37 +127,35 @@
       .cards { grid-template-columns: repeat(3, 1fr); }
     }
 
+    /* Text-only cards: the whole card is one link */
     .card {
       display: flex;
       flex-direction: column;
       height: 100%;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
       color: inherit;
       text-decoration: none;
+      transition: border-color 0.15s;
     }
+    .card:hover { border-color: var(--accent); }
     .card:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 4px;
     }
-    .shot {
-      display: block;
-      width: 100%;
-      height: auto; /* override the height="" attribute so aspect-ratio applies */
-      aspect-ratio: 4 / 3; /* closest to most screenshots (0.99–1.77); all cropped from the top left */
-      object-fit: cover;
-      object-position: top left;
-      border: 1px solid var(--border);
-      border-radius: 0.25rem;
-      background: var(--surface);
-    }
     .card h3 {
-      margin: 0.75rem 0 0.25rem;
-      font-size: 1.0625rem;
+      margin: 0 0 0.5rem;
+      font-size: 1.125rem;
+      font-weight: 600;
       line-height: 1.3;
       color: var(--accent);
     }
     .card:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+    .card h3 .arrow { margin-left: 0.25em; }
     .card p {
-      margin: 0 0 0.75rem;
+      margin: 0 0 1.25rem;
       color: var(--muted);
       font-size: 0.9375rem;
     }
@@ -167,10 +164,15 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 0.375rem;
-      margin-top: auto;
+      margin-top: auto; /* pinned to the bottom; the address is its last line, so addresses line up across a row */
       font-size: 0.875rem;
     }
     .address {
+      /* The divider sits on the address, not the whole footer, so it lines up whether or not a card has a badge */
+      align-self: stretch;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8125rem; /* the longest address fits on one line in a 3-column card */
       font-family: var(--mono);
       color: var(--muted);
       overflow-wrap: anywhere;
@@ -205,16 +207,14 @@
       <ul class="cards">
         <li>
           <a class="card" href="https://rstar-calculator.nyce-data.org">
-            <img class="shot" src="images/app_screenshots/rstar-calculator.png" alt="" width="1642" height="1300" loading="lazy">
-            <h3>R* calculator</h3>
+            <h3>R* calculator<span class="arrow" aria-hidden="true">→</span></h3>
             <p>Work through an R* assessment of a dataset, and get a triage score and a recommended action.</p>
             <span class="meta"><span class="address">rstar-calculator.nyce-data.org</span></span>
           </a>
         </li>
         <li>
           <a class="card" href="https://parsons-matrix.nyce-data.org">
-            <img class="shot" src="images/app_screenshots/parsons-matrix.png" alt="" width="1574" height="1450" loading="lazy">
-            <h3>Parsons Matrix</h3>
+            <h3>Parsons Matrix<span class="arrow" aria-hidden="true">→</span></h3>
             <p>A map of research data stewardship initiatives: the data they cover, who they serve and what they do.</p>
             <span class="meta"><span class="address">parsons-matrix.nyce-data.org</span></span>
           </a>
@@ -222,8 +222,7 @@
         <li>
           <!-- TODO: real address, description and section for the UREDI calculator -->
           <a class="card" href="#">
-            <img class="shot" src="images/app_screenshots/uredi-calculator.png" alt="" width="2238" height="1262" loading="lazy">
-            <h3>UREDI calculator</h3>
+            <h3>UREDI calculator<span class="arrow" aria-hidden="true">→</span></h3>
             <p>TODO: short description.</p>
             <span class="meta"><span class="address">TODO.nyce-data.org</span></span>
           </a>
@@ -236,8 +235,7 @@
       <ul class="cards">
         <li>
           <a class="card" href="https://precip-rstar.nyce-data.org">
-            <img class="shot" src="images/app_screenshots/precip-rscore-dashboard.png" alt="" width="1334" height="1349" loading="lazy">
-            <h3>R* scores (workshop)</h3>
+            <h3>R* scores (workshop)<span class="arrow" aria-hidden="true">→</span></h3>
             <p>Review the evidence for each precipitation dataset, and save your own R* scores.</p>
             <span class="meta">
               <span class="access"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg>Workshop participants</span>
@@ -247,8 +245,7 @@
         </li>
         <li>
           <a class="card" href="https://precip2026.nyce-data.org">
-            <img class="shot" src="images/app_screenshots/precip-workshop-doc.png" alt="" width="996" height="308" loading="lazy">
-            <h3>Workshop organizers' hub</h3>
+            <h3>Workshop organizers' hub<span class="arrow" aria-hidden="true">→</span></h3>
             <p>Planning and materials for the precipitation workshop.</p>
             <span class="meta">
               <span class="access"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg>Organizers only</span>
@@ -259,8 +256,7 @@
         <li>
           <!-- TODO: real address, description, access label and section for the Precipitation Datasets list -->
           <a class="card" href="#">
-            <img class="shot" src="images/app_screenshots/precipitation-list-dashboard.png" alt="" width="2064" height="1304" loading="lazy">
-            <h3>Precipitation datasets</h3>
+            <h3>Precipitation datasets<span class="arrow" aria-hidden="true">→</span></h3>
             <p>TODO: short description.</p>
             <span class="meta"><span class="address">TODO.nyce-data.org</span></span>
           </a>
