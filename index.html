@@ -22,6 +22,7 @@
       --accent: #0b5f73;
       --accent-soft: #e3f0f3;
       --hero-fallback: #17606f;
+      --card-title: #197a9c;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -33,6 +34,7 @@
         --border: #343a40;
         --accent: #7cc4d6;
         --accent-soft: #1f3138;
+        --card-title: #5fb8d8; /* 7.2:1 on the dark card */
       }
     }
 
@@ -158,7 +160,7 @@
       font-size: 1.5rem;
       font-weight: 100;
       line-height: 1.3;
-      color: #197a9c;
+      color: var(--card-title);
     }
     .card:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
     .card h3 .arrow { margin-left: 0.25em; }
