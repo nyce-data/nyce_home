@@ -6,14 +6,14 @@
   <title>NYCE data projects</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Geist:wght@400;500;600;700&display=swap">
   <meta name="description" content="Tools and workshop sites from NYCE's climate data stewardship work.">
   <style>
     /* Layout only: styling comes later (see layout_ideas/layout_w_boxes.JPG). */
     :root {
       color-scheme: light dark;
-      --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --bg: #f5f5f5;
       --band: #ffffff;
       --surface: #ffffff;
@@ -56,13 +56,14 @@
       padding: 3rem 1rem;
       text-align: center;
       color: #fff;
-      /* Soft dark glow around the letters, so white text reads over bright clouds
-         without a panel. No solid layers: partly transparent ones spread wider, so the
-         darkness fades out with no hard outline. Measured by test_header_text_contrast_over_the_image. */
+      /* Glow around the letters: dark navy close in, then soft black fading out.
+         Measured by test_header_text_contrast_over_the_image. */
       text-shadow:
-        0 0 4px rgb(0 0 0 / 0.75),
-        0 0 6px rgb(0 0 0 / 0.75),
-        0 0 8px rgb(0 0 0 / 0.75),
+        0 0 4px rgb(23 44 64),
+        0 0 4px rgb(23 44 64),
+        0 0 6px rgb(3 18 34),
+        0 0 6px rgb(3 18 34),
+        0 0 8px rgb(94 113 124),
         0 0 12px rgb(0 0 0 / 0.7),
         0 0 20px rgb(0 0 0 / 0.6),
         0 0 32px rgb(0 0 0 / 0.4),
@@ -78,17 +79,15 @@
     }
     .hero h1 {
       margin: 0 0 0.5rem;
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(4rem, 5vw, 3rem);
       line-height: 1.2;
-      letter-spacing: -0.01em;
+      font-weight: normal;
     }
     .hero .intro {
       margin: 0;
       max-width: 38rem;
       text-wrap: balance; /* no single word left on its own line */
-      /* 20px bold is WCAG large text (18.7px+ bold), so it needs 3:1, and the glow has thicker strokes to hug */
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 1.5rem; /* 24px regular is WCAG large text, so it needs 3:1 */
     }
 
     /* The white strip under the hero: an empty spacer for now */
