@@ -86,14 +86,8 @@
       line-height: 1.2;
       font-weight: normal;
       font-variant-caps: all-small-caps;
+      text-wrap: balance; /* even lines when it wraps, not one word alone */
     }
-    .hero .intro {
-      margin: 0;
-      max-width: 38rem;
-      text-wrap: balance; /* no single word left on its own line */
-      font-size: 1.625rem; /* 26px regular: WCAG large text (3:1). At 24px, with no period, "work" sat on a bright cloud at 1440px */
-    }
-
     /* The white strip under the hero: an empty spacer for now */
     .band {
       height: 1.5rem;
@@ -209,8 +203,7 @@
 <body>
   <header class="hero">
     <div class="hero-content">
-      <h1>NYCE data projects</h1>
-      <p class="intro">Tools and workshop sites from NYCE's climate data stewardship work</p>
+      <h1>NYCE climate data projects</h1>
     </div>
   </header>
 
